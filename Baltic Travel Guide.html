@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baltic States 2026 — Steiner Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Estonia */
+    --ee-blue: #0072CE;
+    --ee-black: #1a1a1a;
+    --ee-white: #f8f8f8;
+    /* Finland */
+    --fi-blue: #003580;
+    --fi-white: #f4f7fa;
+    /* Latvia */
+    --lv-red: #9E3039;
+    --lv-white: #f5f0ee;
+    /* Lithuania */
+    --lt-yellow: #FDB913;
+    --lt-green: #006A44;
+    --lt-red: #C1272D;
+    /* Global */
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: rgba(0,0,0,0.09);
+    --confirmed-bg: #e8f5e9;
+    --confirmed-border: #388e3c;
+    --optional-bg: #fafafa;
+    --optional-border: #bdbdbd;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f2ede8;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: #1a1a1a;
+    color: white;
+    padding: 56px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(0,114,206,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 30%, rgba(158,48,57,0.15) 0%, transparent 55%);
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #0072CE; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+  .flag-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 28px;
+    position: relative;
+  }
+  .flag-block {
+    height: 5px;
+    flex: 1;
+    max-width: 80px;
+  }
+
+  /* ── COUNTRY NAV ── */
+  .country-nav {
+    display: flex;
+    background: #111;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .country-nav::-webkit-scrollbar { display: none; }
+  .country-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 16px 12px 14px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.45);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    white-space: nowrap;
+  }
+  .country-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+  .country-btn:hover { color: rgba(255,255,255,0.75); }
+  .country-btn.ee.active { color: #0072CE; }
+  .country-btn.ee.active::after { background: #0072CE; }
+  .country-btn.fi.active { color: #6db3f2; }
+  .country-btn.fi.active::after { background: #6db3f2; }
+  .country-btn.lv.active { color: #e07070; }
+  .country-btn.lv.active::after { background: #e07070; }
+  .country-btn.lt.active { color: #FDB913; }
+  .country-btn.lt.active::after { background: #FDB913; }
+
+  /* ── COUNTRY PANEL ── */
+  .country-panel { display: none; animation: fadeIn 0.3s ease; }
+  .country-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── COUNTRY HERO BAND ── */
+  .country-band {
+    padding: 28px 32px 24px;
+    position: relative;
+  }
+  .ee .country-band { background: linear-gradient(135deg, #0a1a2e 0%, #0d2a4a 100%); color: white; }
+  .fi .country-band { background: linear-gradient(135deg, #001f4d 0%, #003580 100%); color: white; }
+  .lv .country-band { background: linear-gradient(135deg, #5a1a1f 0%, #9E3039 100%); color: white; }
+  .lt .country-band { background: linear-gradient(135deg, #1a3a1a 0%, #006A44 100%); color: white; }
+
+  .country-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .country-band .dates {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+  .country-band .base {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  /* ── DAY TABS ── */
+  .day-nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 24px;
+    gap: 4px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex-shrink: 0;
+    padding: 13px 18px 11px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .day-btn:hover { color: var(--text); }
+  .ee .day-btn.active { color: #0072CE; border-color: #0072CE; font-weight: 600; }
+  .fi .day-btn.active { color: var(--fi-blue); border-color: var(--fi-blue); font-weight: 600; }
+  .lv .day-btn.active { color: var(--lv-red); border-color: var(--lv-red); font-weight: 600; }
+  .lt .day-btn.active { color: var(--lt-green); border-color: var(--lt-green); font-weight: 600; }
+
+  /* ── DAY PANEL ── */
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+  }
+
+  .day-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .day-header .day-meta {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ACTIVITY CARDS ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-label.planned { color: #2e7d32; }
+  .section-label.optional { color: #888; }
+  .section-label.booked { color: #1565c0; }
+  .section-label.food { color: #bf360c; }
+
+  .cards { display: flex; flex-direction: column; gap: 10px; }
+
+  .card {
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card.planned {
+    background: #f0f7f0;
+    border: 1px solid #c8e6c9;
+  }
+  .card.booked {
+    background: #e8f0fe;
+    border: 1px solid #90a4d4;
+  }
+  .card.optional {
+    background: white;
+    border: 1px solid #e0e0e0;
+  }
+  .card.food {
+    background: #fff8f5;
+    border: 1px solid #ffccbc;
+  }
+  .card.note {
+    background: #fffde7;
+    border: 1px solid #fff176;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .card-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge-planned { background: #c8e6c9; color: #1b5e20; }
+  .badge-booked { background: #bbdefb; color: #0d47a1; }
+  .badge-optional { background: #f5f5f5; color: #757575; border: 1px solid #e0e0e0; }
+  .badge-food { background: #ffccbc; color: #bf360c; }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .card-body { font-size: 13.5px; color: #444; line-height: 1.55; }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ── PHOTO CARD ── */
+  .photo-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .photo-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-loading {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    color: #aaa;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .photo-card .photo-caption {
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    background: white;
+    font-style: italic;
+  }
+
+  /* ── BOOKING BOX ── */
+  .booking-box {
+    background: #1a1a1a;
+    color: white;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .booking-box .booking-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #90caf9;
+    letter-spacing: 0.02em;
+  }
+  .booking-box .row { display: flex; gap: 8px; }
+  .booking-box .label { opacity: 0.5; min-width: 100px; }
+  .booking-box .val { opacity: 0.9; }
+
+  /* ── TRANSPORT CARD ── */
+  .transport-card {
+    background: #111;
+    color: white;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .transport-card .route {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  .transport-card .route .arrow { opacity: 0.4; margin: 0 6px; }
+  .transport-card .tinfo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    opacity: 0.65;
+    line-height: 1.9;
+  }
+
+  /* ── PLACEHOLDER ── */
+  .placeholder-section {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .placeholder-section .ph-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    opacity: 0.4;
+  }
+  .placeholder-section h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #999;
+    margin-bottom: 6px;
+  }
+  .placeholder-section p {
+    font-size: 13px;
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── OVERVIEW GRID ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .overview-day {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .overview-day:hover { border-color: #0072CE; box-shadow: 0 2px 8px rgba(0,114,206,0.1); }
+  .overview-day .od-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .overview-day .od-title { font-size: 13px; font-weight: 600; }
+  .overview-day .od-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .day-content { padding: 20px 16px 40px; }
+    .country-band { padding: 22px 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Steiner Family · Summer 2026</div>
+  <h1>The <span>Baltic</span> States</h1>
+  <div class="hero-sub">Estonia · Finland · Latvia · Lithuania &nbsp;·&nbsp; July–August 2026</div>
+  <div class="flag-strip">
+    <div class="flag-block" style="background:#0072CE;"></div>
+    <div class="flag-block" style="background:#1a1a1a;"></div>
+    <div class="flag-block" style="background:#f4f4f4;"></div>
+    <div class="flag-block" style="background:#003580;"></div>
+    <div class="flag-block" style="background:#f4f4f4;"></div>
+    <div class="flag-block" style="background:#9E3039;"></div>
+    <div class="flag-block" style="background:#f4f4f4;"></div>
+    <div class="flag-block" style="background:#9E3039;"></div>
+    <div class="flag-block" style="background:#FDB913;"></div>
+    <div class="flag-block" style="background:#006A44;"></div>
+    <div class="flag-block" style="background:#C1272D;"></div>
+  </div>
+</div>
+
+<!-- COUNTRY NAV -->
+<nav class="country-nav">
+  <button class="country-btn ee active" onclick="showCountry('ee')">🇪🇪 Estonia</button>
+  <button class="country-btn fi" onclick="showCountry('fi')">🇫🇮 Finland</button>
+  <button class="country-btn lv" onclick="showCountry('lv')">🇱🇻 Latvia</button>
+  <button class="country-btn lt" onclick="showCountry('lt')">🇱🇹 Lithuania</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     ESTONIA
+════════════════════════════════════════════ -->
+<div id="panel-ee" class="country-panel ee active">
+  <div class="country-band">
+    <h2>Estonia</h2>
+    <div class="dates">July 24 – 30, 2026</div>
+    <div class="base">Base: Tartu mnt 10, Tallinn · 5 travelers</div>
+  </div>
+
+  <!-- Day tabs -->
+  <div class="day-nav">
+    <button class="day-btn active" onclick="showDay('ee','overview')">Overview</button>
+    <button class="day-btn" onclick="showDay('ee','jul24')">Jul 24 · Arrival</button>
+    <button class="day-btn" onclick="showDay('ee','jul25')">Jul 25 · Old Town</button>
+    <button class="day-btn" onclick="showDay('ee','jul26')">Jul 26 · Lahemaa</button>
+    <button class="day-btn" onclick="showDay('ee','jul27')">Jul 27 · Rummu</button>
+    <button class="day-btn" onclick="showDay('ee','jul28')">Jul 28 · Helsinki</button>
+    <button class="day-btn" onclick="showDay('ee','jul29')">Jul 29 · Maritime</button>
+    <button class="day-btn" onclick="showDay('ee','jul30')">Jul 30 · Depart</button>
+    <button class="day-btn" onclick="showDay('ee','food')">Food Guide</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="ee-overview" class="day-panel active">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Week at a Glance</h3>
+        <div class="day-meta">TALLINN, ESTONIA · JUL 24–30</div>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-day" onclick="showDay('ee','jul24')">
+          <div class="od-date">Fri Jul 24</div>
+          <div class="od-title">Arrival</div>
+          <div class="od-sub">Check in · Grocery run</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul25')">
+          <div class="od-date">Sat Jul 25</div>
+          <div class="od-title">Occupation History</div>
+          <div class="od-sub">Vabamu · KGB Cells · Old Town</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul26')">
+          <div class="od-date">Sun Jul 26</div>
+          <div class="od-title">Lahemaa Day</div>
+          <div class="od-sub">Viru Bog · Hara Sub Base</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul27')">
+          <div class="od-date">Mon Jul 27</div>
+          <div class="od-title">Rummu + Paldiski</div>
+          <div class="od-sub">Quarry · SUP · Cliffs</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul28')">
+          <div class="od-date">Tue Jul 28</div>
+          <div class="od-title">Helsinki Day Trip</div>
+          <div class="od-sub">Ferry · Suomenlinna · Rock Church</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul29')">
+          <div class="od-date">Wed Jul 29</div>
+          <div class="od-title">Maritime + Final Day</div>
+          <div class="od-sub">Seaplane Harbour · VR History</div>
+        </div>
+        <div class="overview-day" onclick="showDay('ee','jul30')">
+          <div class="od-date">Thu Jul 30</div>
+          <div class="od-title">Depart to Riga</div>
+          <div class="od-sub">Lux Express 10:00 AM</div>
+        </div>
+      </div>
+
+      <div class="transport-card">
+        <div class="route">Tallinn <span class="arrow">→</span> Riga</div>
+        <div class="tinfo">
+          Lux Express · Jul 30 · 10:00 AM depart<br>
+          From Tallinn Coach Station · ~10–15 min walk or Bolt from apartment<br>
+          Pack Wednesday night · Leave apartment ~9:15–9:30 AM with luggage
+        </div>
+      </div>
+
+      <div class="card note">
+        <strong>Travel rule:</strong> Nothing has to be set in stone. The itinerary is a framework, not a contract. Every day has a core plan and options — use the day tabs to explore both.
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 24 -->
+  <div id="ee-jul24" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Arrival Day</h3>
+        <div class="day-meta">FRIDAY · JULY 24 · TALLINN</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Land at Tallinn Airport — 7:55 PM</div>
+          </div>
+          <div class="card-body">Check into Tartu mnt 10. Get oriented. This is a landing-and-reset evening.</div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Grocery Run — Rimi / Foorum</div>
+          </div>
+          <div class="card-body">Buy breakfast supplies, drinks, snacks, ice cream, and kohuke. Stock up for early mornings — few cafés open before 8 AM and you'll be jet-lagged awake by 5.</div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Short Rotermann Quarter Walk</div>
+          </div>
+          <div class="card-body">Industrial-turned-creative neighborhood between the apartment and Old Town. Good for a low-key first stretch if everyone's still awake.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Old Town Edge Walk</div>
+          </div>
+          <div class="card-body">Just a taste. No pressure — you'll have the whole week. But if energy is good, the towers at night are worth a look.</div>
+        </div>
+      </div>
+
+      <div class="section-label food">Food</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Easy</span>
+            <div class="card-title">Lido Solaris</div>
+          </div>
+          <div class="card-body">Cafeteria-style Estonian food, close to the apartment. Practical for tired-first-night logistics. No decisions required.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 25 -->
+  <div id="ee-jul25" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Occupation History + Old Town</h3>
+        <div class="day-meta">SATURDAY · JULY 25 · TALLINN</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Tallinn Old Town Toompea medieval" id="photo-tallinn-oldtown">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Tallinn Old Town — one of the best-preserved medieval city centres in Northern Europe</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Vabamu — Museum of Occupations and Freedom</div>
+          </div>
+          <div class="card-body">Covers Soviet and Nazi occupations of Estonia. Thoughtful, modern, and not sensationalized. Good for a Saturday morning before cruise crowds peak in Old Town.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 10:00–18:00 daily</span>
+            <span class="meta-item">💶 Joint w/KGB: €44 family</span>
+            <span class="meta-item">⏱ 2–3 hrs</span>
+            <span class="meta-item">🚶 ~20 min walk</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">KGB Prison Cells</div>
+          </div>
+          <div class="card-body">Located in Old Town, fits naturally after Vabamu. The joint ticket covers both. Stark, small, worth it.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 10:00–18:00 daily</span>
+            <span class="meta-item">💶 Included in €44 joint ticket</span>
+            <span class="meta-item">⏱ 30–60 min</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Old Town — Afternoon</div>
+          </div>
+          <div class="card-body">After 4 PM as cruise crowds thin. Patkuli and Kohtuotsa viewpoints, Toompea Hill, Alexander Nevsky Cathedral exterior. Don't rush it.</div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional — Pick One or Neither</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Kiek in de Kok — Fortifications Museum</div>
+          </div>
+          <div class="card-body">Medieval cannon tower with tunnels underneath connecting to bastions. More depth on Tallinn's defensive history. Good if you want more than just walking the walls.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 May–Sep daily 11:00–18:00</span>
+            <span class="meta-item">💶 Family €32</span>
+            <span class="meta-item">⏱ 1.5–2.5 hrs</span>
+          </div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Hellemann Tower / Wall Walk</div>
+          </div>
+          <div class="card-body">Simpler than Kiek in de Kok — just the tower and a stretch of the medieval wall. Good if you want a walk without committing to a full museum.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 Season hours ~11:00–18:00</span>
+            <span class="meta-item">💶 ~€4/person</span>
+            <span class="meta-item">⏱ 30–60 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label food">Food</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Dinner</span>
+            <div class="card-title">Pub Kompressor</div>
+          </div>
+          <div class="card-body">Giant stuffed Estonian pancakes. Casual, cheap, crowd-pleasing. Order one and consider whether you need another.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Dinner</span>
+            <div class="card-title">Olde Hansa</div>
+          </div>
+          <div class="card-body">Medieval-themed restaurant in Old Town. Yes, it's touristy. It's also memorable. Candles, period costumes, wild game. Worth doing once.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Sweets</span>
+            <div class="card-title">Maiasmokk · Pierre Chocolaterie · Gelato Ladies</div>
+          </div>
+          <div class="card-body">Historic Maiasmokk is Estonia's oldest café — marzipan and cakes. Pierre Chocolaterie is a good courtyard stop. Gelato Ladies is open late.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 26 -->
+  <div id="ee-jul26" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Lahemaa National Park</h3>
+        <div class="day-meta">SUNDAY · JULY 26 · OUT OF TALLINN</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Viru bog Estonia nature trail" id="photo-viruBog">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Viru Bog — raised bog boardwalk trail in Lahemaa National Park</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Viru Bog Trail</div>
+          </div>
+          <div class="card-body">Boardwalk loop through raised bog with a viewing tower. Otherworldly landscape — flat, quiet, feels like it belongs somewhere else entirely. Walk to the tower and back, or add the longer loop if energy is good.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Open access · Free</span>
+            <span class="meta-item">🚗 ~45–60 min from Tallinn</span>
+            <span class="meta-item">⏱ 1–2 hrs</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Hara Submarine Base</div>
+          </div>
+          <div class="card-body">Soviet-era submarine repair base, now mostly ruins on the coast. Haunting and photogenic. Verify access and hours before the day — it's seasonal and can be variable.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 Family €22</span>
+            <span class="meta-item">🚗 ~20–25 min from Viru Bog</span>
+            <span class="meta-item">⏱ 45–90 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional — Add If Time and Energy Allow</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Käsmu Village / Võsu Coast</div>
+          </div>
+          <div class="card-body">Käsmu is a small fishing/captain's village on the coast with a maritime museum and good walking. Võsu has a beach. Either makes a good stop if you're not rushed.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Palmse or Sagadi Manor</div>
+          </div>
+          <div class="card-body">Baltic German estate manors inside Lahemaa. Palmse is larger, Sagadi is quieter. Skip if you're already full from bog + Hara.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Elamus Spa — Evening</div>
+          </div>
+          <div class="card-body">If everyone's still moving after Lahemaa, Elamus is a solid landing. Weekend pricing applies. See the Elamus note under Monday for full details.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 €89 family (weekend)</span>
+            <span class="meta-item">🕙 Spa 10:00–00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card note">
+        Pack grocery breakfast and snacks. Lunch is flexible in the Lahemaa/coast area — no great restaurants to target, so bring food.
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 27 -->
+  <div id="ee-jul27" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Rummu Quarry + Paldiski</h3>
+        <div class="day-meta">MONDAY · JULY 27 · OUT OF TALLINN</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Rummu quarry Estonia" id="photo-rummu">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Rummu Quarry — flooded limestone pit with Soviet prison ruins</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Rummu Quarry + Prison Ruins</div>
+          </div>
+          <div class="card-body">Flooded Soviet-era limestone quarry with partially submerged prison infrastructure. Bizarre and genuinely impressive — the ash hill, the ruins, the aquamarine water. One of the more unusual sites in the Baltics.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 ~10:00–16:00 (verify)</span>
+            <span class="meta-item">🚗 ~45–60 min from Tallinn</span>
+            <span class="meta-item">⏱ 2.5–4 hrs total</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">SUP Boards at Rummu — If Weather Cooperates</div>
+          </div>
+          <div class="card-body">Rental available on-site. Paddling over the submerged ruins is the move. €15/hr on-site.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 ~€15/hr SUP</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Paldiski / Pakri Cliffs</div>
+          </div>
+          <div class="card-body">Limestone cliffs on the Pakri Peninsula with Soviet military ruins mixed in. Good walk, dramatic coast, very different feel from Rummu. Free access.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Free access</span>
+            <span class="meta-item">🚗 ~25–30 min from Rummu</span>
+            <span class="meta-item">⏱ 1.5–3 hrs</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Dinner — Tavern Peetri Toll</div>
+          </div>
+          <div class="card-body">Medieval tavern in Paldiski area. Solid local food after a long day outside. The preferred dinner stop for this day.</div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Pakri Lighthouse</div>
+          </div>
+          <div class="card-body">Historic lighthouse on the peninsula. Worth a stop if you're already in the area and have time.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Elamus Spa — Evening</div>
+          </div>
+          <div class="card-body">Weekday pricing kicks in Monday. €62 family before 1 PM, €72 after. If you didn't do it Sunday, this is the best value window.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 €62–72 family (weekday)</span>
+            <span class="meta-item">🕙 10:00–00:00</span>
+            <span class="meta-item">🚗 15–20 min from Tallinn center</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 28 HELSINKI -->
+  <div id="ee-jul28" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Helsinki Day Trip</h3>
+        <div class="day-meta">TUESDAY · JULY 28 · TALLINN → HELSINKI → TALLINN</div>
+      </div>
+
+      <div class="booking-box">
+        <div class="booking-title">🚢 Tallink Ferry — Confirmed Booking</div>
+        <div class="row"><span class="label">Booking #</span><span class="val">74760012</span></div>
+        <div class="row"><span class="label">Security</span><span class="val">6309</span></div>
+        <div class="row"><span class="label">Class</span><span class="val">Star Class · 5 passengers</span></div>
+        <div class="row"><span class="label">Outbound</span><span class="val">MyStar · D-Terminal 7:30 AM → Helsinki T2 9:30 AM</span></div>
+        <div class="row"><span class="label">Return</span><span class="val">MegaStar · Helsinki T2 7:30 PM → D-Terminal 9:30 PM</span></div>
+        <div class="row"><span class="label">Arrive terminal</span><span class="val">By 6:45–7:00 AM outbound · By 6:45 PM return</span></div>
+        <div class="row"><span class="label">Note</span><span class="val">Check-in closes 30 min before · Boarding closes 20 min before</span></div>
+      </div>
+
+      <div class="section-label planned">Planned — Helsinki</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Suomenlinna Sea Fortress</div>
+          </div>
+          <div class="card-body">UNESCO-listed island fortress 15 min by ferry from Market Square. Included with HSL AB day tickets. Walk the ramparts, explore the tunnels and museums, eat lunch on the island. Main Helsinki priority — give it real time.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Ferry included with HSL AB</span>
+            <span class="meta-item">⏱ 2.5–4 hrs</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Temppeliaukio Church (Rock Church)</div>
+          </div>
+          <div class="card-body">Lutheran church carved directly into bedrock. The interior is striking — rough stone walls, copper ceiling, natural light through the rim. Go earlier in the day when possible. Hours change weekly; verify the week of travel.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 Adults €8 · Under 18 free</span>
+            <span class="meta-item">⏱ 20–45 min</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Oodi Central Library</div>
+          </div>
+          <div class="card-body">Award-winning modern library opened 2018. Three floors — maker spaces, reading decks, views of Parliament. Free. Worth the stop even if you don't care about libraries, because the building is genuinely interesting.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Free · Mon–Fri 8:00–21:00 · Sat–Sun 10:00–20:00</span>
+            <span class="meta-item">⏱ 45–90 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Market Square + Old Market Hall</div>
+          </div>
+          <div class="card-body">Harbor-front market. Good for snacks, reindeer products, cloudberry jam. Old Market Hall next door has indoor stalls. Easy 30-minute wander.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Helsinki Cathedral / Senate Square</div>
+          </div>
+          <div class="card-body">Classic Helsinki landmark. Exterior is fine on its own if you're tired. Summer visitor fee ~€10 adults, under 18 free.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Uspenski Cathedral</div>
+          </div>
+          <div class="card-body">Russian Orthodox cathedral on a hillside overlooking the harbor. Striking red brick exterior, ornate interior. Short visit.</div>
+        </div>
+      </div>
+
+      <div class="card note">
+        Buy HSL AB day tickets on arrival — covers all transit plus the Suomenlinna ferry. Simplifies every transit decision for the day. Return to West Harbour T2 by 6:45 PM.
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 29 -->
+  <div id="ee-jul29" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Maritime + Final Tallinn Day</h3>
+        <div class="day-meta">WEDNESDAY · JULY 29 · TALLINN</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Seaplane Harbour Tallinn Lembit submarine museum" id="photo-seaplane">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Seaplane Harbour — the Lembit submarine inside the historic hangar</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Seaplane Harbour — Estonian Maritime Museum</div>
+          </div>
+          <div class="card-body">Enormous converted seaplane hangar with full-sized ships, submarines, and planes inside. The Lembit submarine is the highlight — you can walk through it. Genuinely impressive space.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 Daily 10:00–19:00</span>
+            <span class="meta-item">💶 Family €40 · Combined w/Fat Margaret €60</span>
+            <span class="meta-item">⏱ 2–4 hrs</span>
+            <span class="meta-item">🚗 10–15 min Bolt</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Planned</span>
+            <div class="card-title">Fat Margaret Maritime Museum</div>
+          </div>
+          <div class="card-body">Cannonball-round medieval tower at the entrance to Old Town, now a maritime history museum. The combined ticket with Seaplane Harbour is the better value.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 Daily 10:00–19:00</span>
+            <span class="meta-item">💶 Best value: combined family €60</span>
+            <span class="meta-item">⏱ 1–1.5 hrs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional — Pick What Fits</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">VR Tallinn 1939/44 — Virtual Reality History</div>
+          </div>
+          <div class="card-body">Immersive VR experience set in Tallinn during Soviet and Nazi occupations. Two parts — you can do one or both. Hourly starts; book ahead if possible.</div>
+          <div class="card-meta">
+            <span class="meta-item">🕙 Wed–Sun 11:00–18:00</span>
+            <span class="meta-item">💶 €15/part · €27 both · Family €12/person/part</span>
+            <span class="meta-item">⏱ 30–60 min</span>
+          </div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Kalamaja + Telliskivi Wander</div>
+          </div>
+          <div class="card-body">Creative district west of Old Town. Converted factories, street art, indie shops. Good for a low-key afternoon walk without a museum ticket.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Elamus Spa — Last Chance</div>
+          </div>
+          <div class="card-body">If it hasn't happened yet, today is the last window. Weekday pricing. You leave tomorrow morning.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 €62–72 family (weekday)</span>
+          </div>
+        </div>
+        <div class="card optional">
+          <div class="card-header">
+            <span class="card-badge badge-optional">Optional</span>
+            <div class="card-title">Pohjala Brewery Tour — Chris</div>
+          </div>
+          <div class="card-body">English tours Wed/Thu/Fri at 3 PM, Sat/Sun at 2 PM. Pre-register 24 hrs ahead. €20/person. Located in Noblessner harbor area — near Seaplane Harbour.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 €20/person · Pre-register required</span>
+            <span class="meta-item">🕙 Wed–Fri 15:00 · Sat–Sun 14:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label food">Food</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Dinner</span>
+            <div class="card-title">F-Hoone</div>
+          </div>
+          <div class="card-body">Telliskivi Creative City. Easy, popular, creative menu in an industrial-converted space. Good all-around option.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Dinner</span>
+            <div class="card-title">The Kurze</div>
+          </div>
+          <div class="card-body">Caucasian/Dagestani food — dumplings, lamb, unexpected flavors. Very different from anything else on the trip. Memorable.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header">
+            <span class="card-badge badge-food">Dinner</span>
+            <div class="card-title">Restaurant Moon</div>
+          </div>
+          <div class="card-body">More polished Eastern European option in Kalamaja. Good for a slightly nicer final night.</div>
+        </div>
+      </div>
+
+      <div class="card note">Pack Wednesday night. You leave with luggage Thursday morning — no storage hassle because you're out before checkout.
+      </div>
+    </div>
+  </div>
+
+  <!-- JUL 30 -->
+  <div id="ee-jul30" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Depart to Riga</h3>
+        <div class="day-meta">THURSDAY · JULY 30</div>
+      </div>
+
+      <div class="transport-card">
+        <div class="route">Tallinn <span class="arrow">→</span> Riga</div>
+        <div class="tinfo">
+          Lux Express · 10:00 AM departure<br>
+          Tallinn Coach Station · ~10–15 min walk from apartment, or Bolt<br>
+          Leave apartment ~9:15–9:30 AM with all luggage<br>
+          Pack Wednesday night
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header">
+            <span class="card-badge badge-planned">Morning</span>
+            <div class="card-title">Apartment Breakfast + Pack Out</div>
+          </div>
+          <div class="card-body">Eat what's left in the apartment or grab grocery pastries. No luggage storage needed — you're gone before checkout.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD GUIDE -->
+  <div id="ee-food" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Food + Treats Guide</h3>
+        <div class="day-meta">TALLINN, ESTONIA</div>
+      </div>
+
+      <div class="section-label planned">Near Apartment</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Bakery</span><div class="card-title">RØST Bakery</div></div>
+          <div class="card-body">Best nearby bakery. Opens when cafés open — not useful at 5 AM jet-lag wakeups, but excellent once it's running.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Easy Meal</span><div class="card-title">Lido Solaris</div></div>
+          <div class="card-body">Cafeteria-style Estonian food. Close, practical, no decisions. Arrival night default.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Grocery</span><div class="card-title">Rimi / Foorum</div></div>
+          <div class="card-body">Buy breakfast supplies here on arrival. Also source for kohuke, ice cream, snacks, and ferry food.</div>
+        </div>
+      </div>
+
+      <div class="section-label planned">Local Challenges</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Challenge</span><div class="card-title">Kohuke Challenge</div></div>
+          <div class="card-body">Everyone picks a different chocolate-covered curd snack from the grocery store. Compare. The flavors are surprisingly varied — vanilla, berry, caramel. A real thing in Estonia.</div>
+        </div>
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Challenge</span><div class="card-title">Kalev Chocolate / Marzipan</div></div>
+          <div class="card-body">Estonia's most famous confectionery brand. The marzipan is the move. Good souvenir, better snack.</div>
+        </div>
+      </div>
+
+      <div class="section-label planned">Old Town</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Casual</span><div class="card-title">Pub Kompressor</div></div>
+          <div class="card-body">Huge stuffed Estonian pancakes. Inexpensive and satisfying.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Experience</span><div class="card-title">Olde Hansa</div></div>
+          <div class="card-body">Medieval-themed dinner. Touristy and worth it. Do it once.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Café</span><div class="card-title">Maiasmokk</div></div>
+          <div class="card-body">Estonia's oldest café. Cakes, marzipan, history. Worth the stop even if you only get a coffee.</div>
+        </div>
+      </div>
+
+      <div class="section-label planned">Kalamaja / Telliskivi</div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Dinner</span><div class="card-title">F-Hoone · The Kurze · Restaurant Moon</div></div>
+          <div class="card-body">All solid Wednesday night options. The Kurze is the most interesting culinarily — Dagestani dumplings. Moon is the most refined. F-Hoone is the most relaxed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FINLAND
+════════════════════════════════════════════ -->
+<div id="panel-fi" class="country-panel fi">
+  <div class="country-band">
+    <h2>Finland</h2>
+    <div class="dates">July 28, 2026 — Day Trip from Tallinn</div>
+    <div class="base">Helsinki · via Tallink Ferry</div>
+  </div>
+
+  <div class="day-nav">
+    <button class="day-btn active" onclick="showDay('fi','overview')">Overview</button>
+    <button class="day-btn" onclick="showDay('fi','ferry')">Ferry Info</button>
+    <button class="day-btn" onclick="showDay('fi','helsinki')">Helsinki</button>
+    <button class="day-btn" onclick="showDay('fi','food')">Food</button>
+  </div>
+
+  <div id="fi-overview" class="day-panel active">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Helsinki Day Trip</h3>
+        <div class="day-meta">TUESDAY · JULY 28</div>
+      </div>
+      <div class="booking-box">
+        <div class="booking-title">🚢 Tallink Ferry — Confirmed</div>
+        <div class="row"><span class="label">Booking #</span><span class="val">74760012 · Code 6309</span></div>
+        <div class="row"><span class="label">Out</span><span class="val">MyStar · TLL D-Terminal 7:30 AM → HEL West T2 9:30 AM</span></div>
+        <div class="row"><span class="label">Return</span><span class="val">MegaStar · HEL West T2 7:30 PM → TLL D-Terminal 9:30 PM</span></div>
+        <div class="row"><span class="label">Terminal by</span><span class="val">6:45 AM out · 6:45 PM return</span></div>
+      </div>
+      <div class="card note">You have roughly 10 hours in Helsinki. Suomenlinna alone is 2.5–4 hrs. Don't try to do everything — pick your three and enjoy them properly.</div>
+    </div>
+  </div>
+
+  <div id="fi-ferry" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Ferry Details</h3>
+        <div class="day-meta">TALLINK · JULY 28</div>
+      </div>
+      <div class="cards">
+        <div class="card booked">
+          <div class="card-header"><span class="card-badge badge-booked">Booked</span><div class="card-title">Outbound — MyStar</div></div>
+          <div class="card-body">Tallinn D-Terminal → Helsinki West Harbour T2<br>Departs 7:30 AM · Arrives 9:30 AM · Star Class · 5 passengers<br><br>Target terminal arrival: 6:45–7:00 AM. Check-in closes 30 min before departure. Boarding closes 20 min before.</div>
+        </div>
+        <div class="card booked">
+          <div class="card-header"><span class="card-badge badge-booked">Booked</span><div class="card-title">Return — MegaStar</div></div>
+          <div class="card-body">Helsinki West Harbour T2 → Tallinn D-Terminal<br>Departs 7:30 PM · Arrives 9:30 PM<br><br>Be back at West Harbour T2 by 6:45 PM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fi-helsinki" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Helsinki</h3>
+        <div class="day-meta">WHAT TO DO · JULY 28</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Suomenlinna sea fortress Helsinki" id="photo-suomenlinna">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Suomenlinna — UNESCO sea fortress island, 15 min ferry from Market Square</div>
+      </div>
+
+      <div class="section-label planned">Planned</div>
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Planned</span><div class="card-title">Suomenlinna Sea Fortress</div></div>
+          <div class="card-body">Main priority. UNESCO island fortress 15 min by ferry. Walk the ramparts, tunnels, and shore paths. Several small museums on-site. The ferry is included with HSL AB day tickets.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Included with HSL AB</span>
+            <span class="meta-item">⏱ 2.5–4 hrs</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Planned</span><div class="card-title">Temppeliaukio Church</div></div>
+          <div class="card-body">Church blasted from solid bedrock in 1969. Copper ceiling, natural light from the rim, raw stone walls. Quiet and unusual. Go earlier — visitor hours change weekly, verify before the trip.</div>
+          <div class="card-meta">
+            <span class="meta-item">💶 Adults €8 · Under 18 free</span>
+            <span class="meta-item">⏱ 20–45 min</span>
+          </div>
+        </div>
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Planned</span><div class="card-title">Oodi Central Library</div></div>
+          <div class="card-body">Modern architectural landmark across from Parliament. Three floors of reading areas, maker spaces, and a rooftop deck. Free. One of the better contemporary public buildings in Northern Europe.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Free · Mon–Fri 8:00–21:00 · Sat–Sun 10:00–20:00</span>
+            <span class="meta-item">⏱ 45–90 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label optional">Optional</div>
+      <div class="cards">
+        <div class="card optional">
+          <div class="card-header"><span class="card-badge badge-optional">Optional</span><div class="card-title">Market Square + Old Market Hall</div></div>
+          <div class="card-body">Harbor-front outdoor market and the covered hall next door. Good for snacks and a wander. Salmon soup is the classic local order.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header"><span class="card-badge badge-optional">Optional</span><div class="card-title">Helsinki Cathedral / Senate Square</div></div>
+          <div class="card-body">Neoclassical landmark. The exterior and square are free and fine. Interior entry ~€10 adults, under 18 free.</div>
+        </div>
+        <div class="card optional">
+          <div class="card-header"><span class="card-badge badge-optional">Optional</span><div class="card-title">Uspenski Cathedral</div></div>
+          <div class="card-body">Russian Orthodox cathedral on a hillside. Red brick, onion domes, worth walking past even if you don't go in.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fi-food" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Food in Helsinki</h3>
+        <div class="day-meta">JULY 28 · DAY TRIP</div>
+      </div>
+      <div class="cards">
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Lunch</span><div class="card-title">Market Square / Old Market Hall</div></div>
+          <div class="card-body">Salmon soup, grilled fish, Karelian pastries. Easy, harbor-adjacent, no reservation needed.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Snacks</span><div class="card-title">Fazer Café or any bakery</div></div>
+          <div class="card-body">Fazer is the Finnish confectionery institution. Blueberry pastries, cardamom rolls, and the dark chocolate that Finns are very serious about.</div>
+        </div>
+        <div class="card food">
+          <div class="card-header"><span class="card-badge badge-food">Ferry</span><div class="card-title">Star Class Dining on the MegaStar</div></div>
+          <div class="card-body">Star Class includes lounge access. Ferry food on the return is a reasonable option if you're done eating by 6 PM and just want to relax on the boat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     LATVIA
+════════════════════════════════════════════ -->
+<div id="panel-lv" class="country-panel lv">
+  <div class="country-band">
+    <h2>Latvia</h2>
+    <div class="dates">Dates TBD · Riga + Beyond</div>
+    <div class="base">Framework in progress — content coming</div>
+  </div>
+
+  <div class="day-nav">
+    <button class="day-btn active" onclick="showDay('lv','overview')">Overview</button>
+    <button class="day-btn" onclick="showDay('lv','riga')">Riga</button>
+    <button class="day-btn" onclick="showDay('lv','food')">Food</button>
+  </div>
+
+  <div id="lv-overview" class="day-panel active">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Latvia</h3>
+        <div class="day-meta">ARRIVING VIA LUX EXPRESS FROM TALLINN</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Riga Latvia old town aerial" id="photo-riga">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Riga — Latvia's capital, a UNESCO World Heritage Old Town on the Daugava River</div>
+      </div>
+
+      <div class="transport-card">
+        <div class="route">Tallinn <span class="arrow">→</span> Riga</div>
+        <div class="tinfo">
+          Lux Express · Departs Tallinn Coach Station 10:00 AM · July 30<br>
+          ~4.5 hr journey · Arrives Riga Bus Station
+        </div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="ph-icon">🗺️</div>
+        <h4>Latvia Details Coming</h4>
+        <p>Add your Riga accommodation, planned days, and activity details here as the itinerary develops. The framework is ready.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lv-riga" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Riga</h3>
+        <div class="day-meta">LATVIA · DETAILS IN PROGRESS</div>
+      </div>
+      <div class="placeholder-section">
+        <div class="ph-icon">🏛️</div>
+        <h4>Riga Activities — To Be Added</h4>
+        <p>Old Town, Central Market, Jugendstil architecture, Latvian Ethnographic Open Air Museum — fill in as you plan.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lv-food" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Food in Latvia</h3>
+        <div class="day-meta">DETAILS IN PROGRESS</div>
+      </div>
+      <div class="placeholder-section">
+        <div class="ph-icon">🍽️</div>
+        <h4>Restaurant Guide — To Be Added</h4>
+        <p>Add Riga restaurant picks here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     LITHUANIA
+════════════════════════════════════════════ -->
+<div id="panel-lt" class="country-panel lt">
+  <div class="country-band">
+    <h2>Lithuania</h2>
+    <div class="dates">Dates TBD · Hill of Crosses + More</div>
+    <div class="base">Framework in progress — content coming</div>
+  </div>
+
+  <div class="day-nav">
+    <button class="day-btn active" onclick="showDay('lt','overview')">Overview</button>
+    <button class="day-btn" onclick="showDay('lt','crosses')">Hill of Crosses</button>
+    <button class="day-btn" onclick="showDay('lt','vilnius')">Vilnius</button>
+  </div>
+
+  <div id="lt-overview" class="day-panel active">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Lithuania</h3>
+        <div class="day-meta">FRAMEWORK IN PROGRESS</div>
+      </div>
+      <div class="placeholder-section">
+        <div class="ph-icon">✝️</div>
+        <h4>Lithuania Details Coming</h4>
+        <p>The Hill of Crosses day trip and additional Lithuania content will be added here as planning develops.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lt-crosses" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Hill of Crosses — Kryžių kalnas</h3>
+        <div class="day-meta">ŠIAULIAI, LITHUANIA</div>
+      </div>
+
+      <div class="photo-card wiki-photo" data-query="Hill of Crosses Lithuania Kryziu kalnas" id="photo-crosses">
+        <div class="photo-loading">Loading photo…</div>
+        <div class="photo-caption">Hill of Crosses — over 100,000 crosses left by Lithuanians over centuries</div>
+      </div>
+
+      <div class="cards">
+        <div class="card planned">
+          <div class="card-header"><span class="card-badge badge-planned">Planned</span><div class="card-title">Hill of Crosses</div></div>
+          <div class="card-body">Pilgrimage site north of Šiauliai covered in over 100,000 crosses left by Lithuanians over centuries — a symbol of Catholic faith and resistance to Soviet occupation. Genuinely unlike anything else. Free access, open all hours.</div>
+          <div class="card-meta">
+            <span class="meta-item">🟢 Free · Open access</span>
+            <span class="meta-item">📍 ~12 km north of Šiauliai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="placeholder-section" style="padding: 24px 0;">
+        <p>Add logistics — transport from Riga or Vilnius, timing, nearby stops — as planning develops.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lt-vilnius" class="day-panel">
+    <div class="day-content">
+      <div class="day-header">
+        <h3>Vilnius</h3>
+        <div class="day-meta">DETAILS IN PROGRESS</div>
+      </div>
+      <div class="placeholder-section">
+        <div class="ph-icon">🏙️</div>
+        <h4>Vilnius — To Be Added</h4>
+        <p>Add Old Town, Gate of Dawn, Užupis, and other Vilnius content here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+function showCountry(code) {
+  document.querySelectorAll('.country-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + code).classList.add('active');
+  document.querySelector('.country-btn.' + code).classList.add('active');
+}
+
+function showDay(country, dayId) {
+  const panel = document.getElementById('panel-' + country);
+  panel.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  panel.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(country + '-' + dayId);
+  if (target) target.classList.add('active');
+  const btns = panel.querySelectorAll('.day-btn');
+  btns.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + dayId + "'")) {
+      b.classList.add('active');
+    }
+  });
+}
+
+// ── WIKIMEDIA COMMONS PHOTO LOADER ──
+// Fetches a real, freely-licensed photo for each .wiki-photo card
+// using the Wikimedia Commons API. Runs on page load.
+
+async function fetchWikiPhoto(card) {
+  const query = card.dataset.query;
+  const caption = card.querySelector('.photo-caption');
+  const captionText = caption ? caption.textContent : '';
+
+  try {
+    // Step 1: search Wikimedia Commons for images matching the query
+    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srnamespace=6&srlimit=5&format=json&origin=*`;
+    const searchRes = await fetch(searchUrl);
+    const searchData = await searchRes.json();
+    const results = searchData.query && searchData.query.search;
+
+    if (!results || results.length === 0) {
+      // fallback: try Commons directly
+      await fetchFromCommons(card, query, captionText);
+      return;
+    }
+
+    // Step 2: get image info for first result
+    const title = results[0].title; // e.g. "File:Something.jpg"
+    const infoUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=imageinfo&iiprop=url|thumburl&iiurlwidth=900&format=json&origin=*`;
+    const infoRes = await fetch(infoUrl);
+    const infoData = await infoRes.json();
+    const pages = infoData.query && infoData.query.pages;
+    const page = pages && Object.values(pages)[0];
+    const imgUrl = page && page.imageinfo && page.imageinfo[0] && (page.imageinfo[0].thumburl || page.imageinfo[0].url);
+
+    if (imgUrl) {
+      injectPhoto(card, imgUrl, captionText);
+    } else {
+      await fetchFromCommons(card, query, captionText);
+    }
+  } catch (e) {
+    await fetchFromCommons(card, query, captionText);
+  }
+}
+
+async function fetchFromCommons(card, query, captionText) {
+  try {
+    const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url|thumburl&iiurlwidth=900&format=json&origin=*`;
+    const res = await fetch(url);
+    const data = await res.json();
+    const pages = data.query && data.query.pages;
+    if (!pages) { showFallback(card); return; }
+
+    // find first page with a usable image URL
+    const imgPage = Object.values(pages).find(p => p.imageinfo && p.imageinfo[0] && (p.imageinfo[0].thumburl || p.imageinfo[0].url));
+    if (imgPage) {
+      const imgUrl = imgPage.imageinfo[0].thumburl || imgPage.imageinfo[0].url;
+      injectPhoto(card, imgUrl, captionText);
+    } else {
+      showFallback(card);
+    }
+  } catch(e) {
+    showFallback(card);
+  }
+}
+
+function injectPhoto(card, src, captionText) {
+  // Remove loading div, insert img before caption
+  const loader = card.querySelector('.photo-loading');
+  if (loader) loader.remove();
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = captionText;
+  img.style.cssText = 'width:100%;height:220px;object-fit:cover;display:block;';
+  img.onerror = () => showFallback(card);
+
+  const caption = card.querySelector('.photo-caption');
+  card.insertBefore(img, caption);
+}
+
+function showFallback(card) {
+  const loader = card.querySelector('.photo-loading');
+  if (loader) {
+    loader.textContent = '📷 Photo unavailable offline — opens when connected';
+    loader.style.cssText = 'padding:32px;text-align:center;color:#999;font-size:13px;font-style:italic;background:#f5f5f5;';
+  }
+}
+
+// Load all photos on page load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.wiki-photo').forEach(card => {
+    fetchWikiPhoto(card);
+  });
+});
+</script>
+</body>
+</html>
